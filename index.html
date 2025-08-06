@@ -3,263 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jabon en Barra DOVE Original Individual 90 g</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f8f9fa;
+    <title>Blank Page</title>
+    
+    <!-- START: Promo Detection Script -->
+    <script>
+    let addToCartClickCount = 0;
+
+    function checkPromoConditions() {
+        // Find the label text inside prlabel-container.view
+        const promoContainer = document.querySelector('.prlabel-container.view');
+        if (!promoContainer) return false;
+        
+        const labelText = promoContainer.querySelector('.label-text');
+        if (!labelText) return false;
+        
+        const text = labelText.textContent.trim();
+        const promoKeywords = ['2x1', '3x2', '4x3', '5x4', '2da50', '2da60', '2da70', '2da80'];
+        
+        // Check if text contains any of the promo keywords
+        const hasPromoKeyword = promoKeywords.some(keyword => text.includes(keyword));
+        if (!hasPromoKeyword) return false;
+        
+        // Check if quantity is 1
+        const qtyInput = document.querySelector('#qty');
+        if (!qtyInput || parseInt(qtyInput.value) !== 1) return false;
+        
+        // Check if add to cart button was pressed less than 2 times
+        if (addToCartClickCount >= 2) return false;
+        
+        return true;
+    }
+
+    function insertPromoAlert() {
+        // Check if alert already exists
+        if (document.querySelector('.promo-alert')) return;
+        
+        const addToCartButton = document.querySelector('#product-addtocart-button');
+        if (!addToCartButton) return;
+        
+        const promoAlert = document.createElement('div');
+        promoAlert.className = 'promo-alert';
+        promoAlert.style.cssText = 'background-color: rgb(255, 243, 205); border: 1px solid rgb(255, 234, 167); color: rgb(133, 100, 4); padding: 8px; margin-top: 8px; border-radius: 4px; font-size: 12px;';
+        promoAlert.textContent = 'Te faltan unidades para completar la promo.';
+        
+        addToCartButton.parentNode.insertBefore(promoAlert, addToCartButton.nextSibling);
+    }
+
+    // Add event listener when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        const addToCartButton = document.querySelector('#product-addtocart-button');
+        if (addToCartButton) {
+            addToCartButton.addEventListener('click', function(e) {
+                addToCartClickCount++;
+                
+                if (checkPromoConditions()) {
+                    e.preventDefault(); // Prevent form submission
+                    insertPromoAlert();
+                }
+            });
         }
-        .product-info-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            gap: 40px;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-        .product.media {
-            flex: 1;
-            min-width: 400px;
-        }
-        .product-info-main {
-            flex: 1;
-            min-width: 400px;
-        }
-        .page-title {
-            font-size: 28px;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 20px;
-            line-height: 1.3;
-        }
-        .stock.available {
-            color: #27ae60;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-        .price-box {
-            margin: 20px 0;
-        }
-        .price {
-            font-size: 32px;
-            font-weight: 700;
-            color: #e74c3c;
-        }
-        .box-tocart {
-            margin: 30px 0;
-            padding: 25px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            border: 2px solid #e9ecef;
-        }
-        .qty-control {
-            background: #007bff;
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            cursor: pointer;
-            border-radius: 6px;
-            font-size: 18px;
-            font-weight: 600;
-        }
-        .qty-control:hover {
-            background: #0056b3;
-        }
-        .input-text.qty {
-            width: 80px;
-            text-align: center;
-            padding: 10px;
-            margin: 0 10px;
-            border: 2px solid #dee2e6;
-            border-radius: 6px;
-            font-size: 16px;
-        }
-        .action.primary.tocart {
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 20px;
-            width: 100%;
-            transition: background 0.3s;
-        }
-        .action.primary.tocart:hover {
-            background: #218838;
-        }
-        .product.attribute.overview .value {
-            font-size: 16px;
-            line-height: 1.6;
-            color: #6c757d;
-            margin-top: 20px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            border-left: 4px solid #007bff;
-        }
-        .product-info-stock-sku {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        .product.attribute.sku .type {
-            color: #6c757d;
-            margin-right: 10px;
-        }
-        .fotorama__stage {
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-        .action.skip {
-            display: none;
-        }
-        .label-wrapper {
-            z-index: 10;
-        }
-        @media (max-width: 768px) {
-            .product-info-container {
-                flex-direction: column;
-                gap: 20px;
-                padding: 20px;
-            }
-            .product.media, .product-info-main {
-                min-width: auto;
-            }
-        }
-    </style>
+    });
+    </script>
+    <!-- END: Promo Detection Script -->
 </head>
 <body>
     <main>
-        <div class="product-info-container">
-            <div class="product media">
-                <a id="gallery-prev-area" tabindex="-1"></a>
-                <div class="action-skip-wrapper">
-                    <a class="action skip gallery-next-area" href="#gallery-next-area">
-                        <span>Saltar al final de la galería de imágenes</span>
-                    </a>
-                </div>
-                <div class="gallery-wrapper">
-                    <div class="gallery-placeholder-container vertical-gallery">
-                        <div class="gallery-placeholder" data-gallery-role="gallery-placeholder" style="">
-                            <link itemprop="image" href="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208.h.jpg">
-                            <style>.fotorama1754495456798 .fotorama__nav--thumbs .fotorama__nav__frame{padding:15px;height:90px}.fotorama1754495456798 .fotorama__thumb-border{height:90px;border-width:2px;margin-top:15px}</style>
-                            <div class="fotorama-item fotorama fotorama1754495456798" data-gallery-role="gallery">
-                                <div class="fotorama__wrap fotorama__wrap--css3 fotorama__wrap--slide fotorama__wrap--no-controls" style="min-width: 0px; max-width: 100%;">
-                                    <div class="fotorama__stage" data-fotorama-stage="fotorama__stage" style="left: 105px; height: 398px; width: 398px;">
-                                        <div class="fotorama__arr fotorama__arr--prev" tabindex="0" role="button" aria-label="Previous" data-gallery-role="arrow" style="display: none;">
-                                            <div class="fotorama__arr__arr"></div>
-                                        </div>
-                                        <div class="fotorama__stage__shaft fotorama__grab" tabindex="0" data-gallery-role="stage-shaft" style="max-width: 398px; transition-duration: 0ms; transform: translate3d(0px, 0px, 0px); margin-left: 0px; width: 398px;">
-                                            <div style="display: block;" class="prlabel-container view">
-                                                <div class="label-wrapper dom position-bottom-left">
-                                                    <img src="https://www.centraloeste.com.ar/media/plumrocket/productlabels/cucarda-240523_50-2da.png" alt="2da50" height="auto" width="112px">
-                                                    <span class="label-text" style="color:#FFFFFF00;font-size:12pt;"> 2da50</span>
-                                                </div>
-                                            </div>
-                                            <div class="fotorama__stage__frame fotorama_vertical_ratio fotorama__loaded fotorama__loaded--img zoom-init fotorama__active active-on-hover" aria-hidden="false" data-active="true" style="left: 0px;" href="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208.h.jpg">
-                                                <img width="383" height="383" loading="lazy" src="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208.h.jpg" alt="Jabon en Barra DOVE Original Individual 90 g" class="fotorama__img" aria-hidden="false" id="magnifier-item-1754495456406">
-                                                <div class="magnify-lens magnify-hidden" data-gallery-role="magnifier-zoom" style="width: 105px; height: 105px; left: 132px; top: 138px;"></div>
-                                            </div>
-                                            <div class="fotorama__stage__frame fotorama_vertical_ratio fotorama__loaded fotorama__loaded--img" aria-hidden="true" style="left: -400px;" href="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208_8.jpg">
-                                                <img width="383" height="383" loading="lazy" src="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208_8.jpg" alt="Jabon en Barra DOVE Original Individual 90 g" class="fotorama__img" aria-hidden="false">
-                                            </div>
-                                        </div>
-                                        <div class="fotorama__video-close"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="product-info-container"><div class="product media"><a id="gallery-prev-area" tabindex="-1"></a>
+<div class="action-skip-wrapper"><a class="action skip gallery-next-area" href="#gallery-next-area">
+    <span>
+        Saltar al final de la galería de imágenes    </span>
+</a>
+</div><div class="gallery-wrapper">
+    <div class="gallery-placeholder-container vertical-gallery  ">
+        <div class="gallery-placeholder" data-gallery-role="gallery-placeholder" style="">
+            
+            <link itemprop="image" href="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208.h.jpg">
+        <!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<style>.fotorama1754495456798 .fotorama__nav--thumbs .fotorama__nav__frame{
+padding:15px;
+height:90px}
+.fotorama1754495456798 .fotorama__thumb-border{
+height:90px;
+border-width:2px;
+margin-top:15px}</style><div class="fotorama-item fotorama fotorama1754495456798" data-gallery-role="gallery">
+    
+    <div class="fotorama__wrap fotorama__wrap--css3 fotorama__wrap--slide fotorama__wrap--no-controls" style="min-width: 0px; max-width: 100%;">
+        <div class="fotorama__stage" data-fotorama-stage="fotorama__stage" style="left: 105px; height: 398px; width: 398px;">
+            <div class="fotorama__arr fotorama__arr--prev" tabindex="0" role="button" aria-label="Previous" data-gallery-role="arrow" style="display: none;">
+                <div class="fotorama__arr__arr"></div>
             </div>
-            <style>
-                @media only screen and (min-width: 768px) {
-                    .fotorama__stage{
-                        height: auto !important;
-                    }
-                    .fotorama__stage .fotorama__stage__shaft:before{
-                        content: '';
-                        display: block;
-                        position: static;
-                        box-shadow: none;
-                        padding-bottom: 100%;
-                    }
-                    .product.media .product-view-badge{
-                        padding-left: 105px;
-                    }
-                }
-            </style>
+            <div class="fotorama__stage__shaft fotorama__grab" tabindex="0" data-gallery-role="stage-shaft" style="max-width: 398px; transition-duration: 0ms; transform: translate3d(0px, 0px, 0px); margin-left: 0px; width: 398px;"><div style="display: block;" class="prlabel-container view">
+    <div class="label-wrapper dom position-bottom-left ">
+    
+            <img src="https://www.centraloeste.com.ar/media/plumrocket/productlabels/cucarda-240523_50-2da.png" alt="2da50" height="auto" width="112px">
+                        <span class="label-text" style="color:#FFFFFF00;font-size:12pt;"> 2da50</span>
+    </div>
+</div>
+            <div class="fotorama__stage__frame fotorama_vertical_ratio fotorama__loaded fotorama__loaded--img zoom-init fotorama__active active-on-hover" aria-hidden="false" data-active="true" style="left: 0px;" href="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208.h.jpg"><img width="383" height="383" loading="lazy" src="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208.h.jpg" alt="Jabon en Barra DOVE Original Individual 90 g" class="fotorama__img" aria-hidden="false" id="magnifier-item-1754495456406"><div class="magnify-lens magnify-hidden" data-gallery-role="magnifier-zoom" style="width: 105px; height: 105px; left: 132px; top: 138px;"></div></div><div class="fotorama__stage__frame fotorama_vertical_ratio fotorama__loaded fotorama__loaded--img" aria-hidden="true" style="left: -400px;" href="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208_8.jpg"><img width="383" height="383" loading="lazy" src="https://www.centraloeste.com.ar/media/catalog/product/cache/ddb703dc084a33c8cde56cf551816b8e/7/7/7791293051208_8.jpg" alt="Jabon en Barra DOVE Original Individual 90 g" class="fotorama__img" aria-hidden="false"></div></div>
+            
+            <div class="fotorama__video-close"></div>
+            
+            
+            
         </div>
-        <div class="product-info-main">
-            <div class="page-title-wrapper product">
-                <h1 class="page-title">
-                    <span class="base" data-ui-id="page-title-wrapper" itemprop="name">Jabon en Barra DOVE Original Individual 90 g</span>
-                </h1>
+        
+    </div>
+    
+</div>
+
+</div>
             </div>
-            <div class="product-info-stock-sku">
-                <div class="stock available" title="Disponibilidad">
-                    <span>En stock</span>
-                </div>
-                <div class="product attribute sku">
-                    <strong class="type" data-role="trigger"><span>SKU</span></strong>
-                    <div class="value" data-role="content" itemprop="sku">7791293051208</div>
-                </div>
-            </div>
-            <div class="product-info-price">
-                <div class="price-box price-final_price" data-role="priceBox" data-product-id="49995" data-price-box="product-id-49995">
-                    <span class="price-container price-final_price tax weee" itemprop="offers" itemscope="" itemtype="http://schema.org/Offer">
-                        <span id="price-including-tax-product-price-49995" data-label="Incl. impuestos" data-price-amount="1720" data-price-type="finalPrice" class="price-wrapper price-including-tax"><span class="price">$&nbsp;1.720,00</span></span>
-                        <span id="price-excluding-tax-product-price-49995" data-label="Impuestos no incluídos" data-price-amount="1421.4876023058" data-price-type="basePrice" class="price-wrapper price-excluding-tax"><span class="price">$&nbsp;1.421,49</span></span>
-                        <meta itemprop="price" content="1720">
-                        <meta itemprop="priceCurrency" content="ARS">
-                    </span>
-                </div>
-            </div>
-            <div class="product-add-form">
-                <form data-product-sku="7791293051208" action="https://www.centraloeste.com.ar/checkout/cart/add/uenc/aHR0cHM6Ly93d3cuY2VudHJhbG9lc3RlLmNvbS5hci83NzkxMjkzMDUxMjA4LWphYm9uLWRlLXRvY2Fkb3ItZG92ZS1vcmlnaW5hbC14OTBnci5odG1s/product/49995/" method="post" id="product_addtocart_form" novalidate="novalidate">
-                    <input type="hidden" name="product" value="49995">
-                    <input type="hidden" name="selected_configurable_option" value="">
-                    <input type="hidden" name="related_product" id="related-products-field" value="">
-                    <input type="hidden" name="item" value="49995">
-                    <input name="form_key" type="hidden" value="SmSK6zITrDwfXk4l">
-                    <div class="box-tocart">
-                        <div class="fieldset">
+    
+            <style>
+        @media only screen and (min-width: 768px) {
+            .fotorama__stage{
+                height: auto !important;
+            }
+            .fotorama__stage .fotorama__stage__shaft:before{
+                content: '';
+                display: block;
+                position: static;
+                box-shadow: none;
+                padding-bottom: 100%;
+            }
+            .product.media .product-view-badge{
+                padding-left: 105px;
+            }
+        }
+    </style>
+    </div>
+
+
+
+
+
+
+
+</div><div class="product-info-main"><div class="page-title-wrapper product">
+    <h1 class="page-title">
+        <span class="base" data-ui-id="page-title-wrapper" itemprop="name">Jabon en Barra DOVE Original Individual 90 g</span>    </h1>
+    </div>
+<div class="product-info-stock-sku">
+            <div class="stock available" title="Disponibilidad">
+            <span>En stock</span>
+        </div>
+    <div class="product attribute sku ">
+            <strong class="type " data-role="trigger"><span>SKU</span></strong>
+        <div class="value" data-role="content" itemprop="sku">7791293051208</div>
+</div>
+</div><div class="product-info-price"><div class="price-box price-final_price" data-role="priceBox" data-product-id="49995" data-price-box="product-id-49995">    
+
+<span class="price-container price-final_price tax weee" itemprop="offers" itemscope="" itemtype="http://schema.org/Offer">
+        <span id="price-including-tax-product-price-49995" data-label="Incl. impuestos" data-price-amount="1720" data-price-type="finalPrice" class="price-wrapper price-including-tax"><span class="price">$&nbsp;1.720,00</span></span>
+            
+
+    <span id="price-excluding-tax-product-price-49995" data-label="Impuestos no incluídos" data-price-amount="1421.4876023058" data-price-type="basePrice" class="price-wrapper price-excluding-tax"><span class="price">$&nbsp;1.421,49</span></span>
+                <meta itemprop="price" content="1720">
+        <meta itemprop="priceCurrency" content="ARS">
+    </span>
+
+</div></div>
+
+<div class="product-add-form">
+    <form data-product-sku="7791293051208" action="https://www.centraloeste.com.ar/checkout/cart/add/uenc/aHR0cHM6Ly93d3cuY2VudHJhbG9lc3RlLmNvbS5hci83NzkxMjkzMDUxMjA4LWphYm9uLWRlLXRvY2Fkb3ItZG92ZS1vcmlnaW5hbC14OTBnci5odG1s/product/49995/" method="post" id="product_addtocart_form" novalidate="novalidate">
+        <input type="hidden" name="product" value="49995">
+        <input type="hidden" name="selected_configurable_option" value="">
+        <input type="hidden" name="related_product" id="related-products-field" value="">
+        <input type="hidden" name="item" value="49995">
+        <input name="form_key" type="hidden" value="SmSK6zITrDwfXk4l">                            
+<div class="box-tocart">
+    
+    <div class="fieldset">
                             <div class="field qty quantity-control quantity-control-initialized">
-                                <label class="label" for="qty"><span>Cantidad</span></label>
-                                <div class="control">
-                                    <button class="qty-control qty-deduce" data-role="qty-deduce" aria-label="Decrease quantity" title="Decrease quantity"><span>-</span></button>
-                                    <input type="number" name="qty" id="qty" min="0" value="1" title="Cantidad" class="input-text qty" data-validate="{&quot;required-number&quot;:true,&quot;validate-item-quantity&quot;:{&quot;maxAllowed&quot;:24}}">
-                                    <button class="qty-control qty-add" data-role="qty-add" aria-label="Increase quantity" title="Increase quantity"><span>+</span></button>
-                                </div>
-                            </div>
-                            <div class="actions">
-                                <button type="submit" title="Agregar al carrito" class="action primary tocart" id="product-addtocart-button">
-                                    <span>Agregar al carrito</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </form>
+            <label class="label" for="qty"><span>Cantidad</span></label>
+            <div class="control">
+                <button class="qty-control qty-deduce" data-role="qty-deduce" aria-label="Decrease quantity" title="Decrease quantity"><span>-</span></button><input type="number" name="qty" id="qty" min="0" value="1" title="Cantidad" class="input-text qty" data-validate="{&quot;required-number&quot;:true,&quot;validate-item-quantity&quot;:{&quot;maxAllowed&quot;:24}}"><button class="qty-control qty-add" data-role="qty-add" aria-label="Increase quantity" title="Increase quantity"><span>+</span></button>
             </div>
-            <div class="wrapper-button-community"></div>
-            <div class="product-social-links">
-                <div class="product-addto-links" data-role="add-to-links"></div>
-            </div>
-            <div class="product attribute overview">
-                <div class="value" data-role="content" itemprop="description">Para que tu piel luzca más suave, tersa y radiante, probá la barra de belleza Dove. Con 1/4 de crema humectante, además de limpiar también nutre la piel todo los días</div>
-            </div>
-            <div class="product-item-brand"></div>
+        </div>
+                <div class="actions">
+            <button type="submit" title="Agregar al carrito" class="action primary tocart" id="product-addtocart-button">
+                <span>Agregar al carrito</span>
+            </button>
+            
         </div>
     </div>
+</div>
+
+
+        
+                    </form>
+</div>
+
+
+<div class="wrapper-button-community">
+</div><div class="product-social-links"><div class="product-addto-links" data-role="add-to-links">
+        
+
+
+</div>
+</div><div class="product attribute overview ">
+        <div class="value" data-role="content" itemprop="description">Para que tu piel luzca más suave, tersa y radiante, probá la barra de belleza Dove. Con 1/4 de crema humectante, además de limpiar también nutre la piel todo los días</div>
+</div>
+            <div class="product-item-brand">
+                            
+                    </div>
+    </div></div>
     </main>
+
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
