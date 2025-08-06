@@ -8,11 +8,10 @@
     <!-- START: Promo Detection Script -->
     <script>
     let addToCartClickCount = 0;
-    let promoScriptDisabled = false;
+    let scriptDisabled = false;
 
     function checkPromoConditions() {
-        // If script is disabled, return false
-        if (promoScriptDisabled) return false;
+        if (scriptDisabled) return false;
         
         // Find the label text inside prlabel-container.view
         const promoContainer = document.querySelector('.prlabel-container.view');
@@ -39,8 +38,7 @@
     }
 
     function insertPromoAlert() {
-        // If script is disabled, do nothing
-        if (promoScriptDisabled) return;
+        if (scriptDisabled) return;
         
         // Check if alert already exists
         if (document.querySelector('.promo-alert')) return;
@@ -63,9 +61,13 @@
         }
     }
 
+    function disableScript() {
+        scriptDisabled = true;
+        removePromoAlert();
+    }
+
     function handlePromoDisplay() {
-        // If script is disabled, do nothing
-        if (promoScriptDisabled) return;
+        if (scriptDisabled) return;
         
         if (checkPromoConditions()) {
             insertPromoAlert();
@@ -81,17 +83,22 @@
         
         if (addToCartButton) {
             addToCartButton.addEventListener('click', function(e) {
-                if (checkPromoConditions()) {
-                    e.preventDefault(); // Prevent form submission
-                    insertPromoAlert();
-                }
+                if (scriptDisabled) return;
+                
+                // Count the click first
                 addToCartClickCount++;
                 
-                // Disable script and remove alert if button pressed 2+ times
-                if (addToCartClickCount >= 2) {
-                    promoScriptDisabled = true;
-                    removePromoAlert();
+                // Show promo alert if conditions are met
+                if (checkPromoConditions()) {
+                    insertPromoAlert();
                 }
+                
+                // Disable script after 2 clicks
+                if (addToCartClickCount >= 2) {
+                    disableScript();
+                }
+                
+                // Always allow the form submission to proceed normally
             });
         }
 
