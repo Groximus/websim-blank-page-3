@@ -71,11 +71,14 @@
         
         if (addToCartButton) {
             addToCartButton.addEventListener('click', function(e) {
-                e.preventDefault(); // Always prevent form submission
-                if (checkPromoConditions()) {
+                // Increment counter first
+                addToCartClickCount++;
+                
+                // Check if we should show promo alert (using previous count)
+                if (addToCartClickCount <= 2 && checkPromoConditions()) {
+                    e.preventDefault(); // Prevent form submission
                     insertPromoAlert();
                 }
-                addToCartClickCount++;
             });
         }
 
