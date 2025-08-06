@@ -45,15 +45,15 @@
         // Check if alert already exists
         if (document.querySelector('.promo-alert')) return;
         
-        const addToCartButton = document.querySelector('#product-addtocart-button');
-        if (!addToCartButton) return;
+        const productAddForm = document.querySelector('.product-add-form');
+        if (!productAddForm) return;
         
         const promoAlert = document.createElement('div');
         promoAlert.className = 'promo-alert';
         promoAlert.style.cssText = 'background-color: rgb(255, 243, 205); border: 1px solid rgb(255, 234, 167); color: rgb(133, 100, 4); padding: 8px; margin-top: 8px; border-radius: 4px; font-size: 12px;';
         promoAlert.textContent = 'Te faltan unidades para completar la promo.';
         
-        addToCartButton.parentNode.insertBefore(promoAlert, addToCartButton.nextSibling);
+        productAddForm.parentNode.insertBefore(promoAlert, productAddForm.nextSibling);
     }
 
     function removePromoAlert() {
