@@ -8,8 +8,12 @@
     <!-- START: Promo Detection Script -->
     <script>
     let addToCartClickCount = 0;
+    let promoScriptDisabled = false;
 
     function checkPromoConditions() {
+        // If script is disabled, return false
+        if (promoScriptDisabled) return false;
+        
         // Find the label text inside prlabel-container.view
         const promoContainer = document.querySelector('.prlabel-container.view');
         if (!promoContainer) return false;
@@ -35,6 +39,9 @@
     }
 
     function insertPromoAlert() {
+        // If script is disabled, do nothing
+        if (promoScriptDisabled) return;
+        
         // Check if alert already exists
         if (document.querySelector('.promo-alert')) return;
         
@@ -57,6 +64,9 @@
     }
 
     function handlePromoDisplay() {
+        // If script is disabled, do nothing
+        if (promoScriptDisabled) return;
+        
         if (checkPromoConditions()) {
             insertPromoAlert();
         } else {
@@ -71,13 +81,16 @@
         
         if (addToCartButton) {
             addToCartButton.addEventListener('click', function(e) {
-                // Increment counter first
-                addToCartClickCount++;
-                
-                // Check if we should show promo alert (using previous count)
-                if (addToCartClickCount <= 2 && checkPromoConditions()) {
+                if (checkPromoConditions()) {
                     e.preventDefault(); // Prevent form submission
                     insertPromoAlert();
+                }
+                addToCartClickCount++;
+                
+                // Disable script and remove alert if button pressed 2+ times
+                if (addToCartClickCount >= 2) {
+                    promoScriptDisabled = true;
+                    removePromoAlert();
                 }
             });
         }
