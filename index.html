@@ -1,8 +1,70 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blank Page</title>
+    
+    <!-- START: Promo Detection Script -->
+    <script>
+    let addToCartClickCount = 0;
+
+    function checkPromoConditions() {
+        // Find the label text inside prlabel-container.view
+        const promoContainer = document.querySelector('.prlabel-container.view');
+        if (!promoContainer) return false;
+        
+        const labelText = promoContainer.querySelector('.label-text');
+        if (!labelText) return false;
+        
+        const text = labelText.textContent.trim();
+        const promoKeywords = ['2x1', '3x2', '4x3', '5x4', '2da50', '2da60', '2da70', '2da80'];
+        
+        // Check if text contains any of the promo keywords
+        const hasPromoKeyword = promoKeywords.some(keyword => text.includes(keyword));
+        if (!hasPromoKeyword) return false;
+        
+        // Check if quantity is 1
+        const qtyInput = document.querySelector('#qty');
+        if (!qtyInput || parseInt(qtyInput.value) !== 1) return false;
+        
+        // Check if add to cart button was pressed less than 2 times
+        if (addToCartClickCount >= 2) return false;
+        
+        return true;
+    }
+
+    function insertPromoAlert() {
+        // Check if alert already exists
+        if (document.querySelector('.promo-alert')) return;
+        
+        const addToCartButton = document.querySelector('#product-addtocart-button');
+        if (!addToCartButton) return;
+        
+        const promoAlert = document.createElement('div');
+        promoAlert.className = 'promo-alert';
+        promoAlert.style.cssText = 'background-color: rgb(255, 243, 205); border: 1px solid rgb(255, 234, 167); color: rgb(133, 100, 4); padding: 8px; margin-top: 8px; border-radius: 4px; font-size: 12px;';
+        promoAlert.textContent = 'Te faltan unidades para completar la promo.';
+        
+        addToCartButton.parentNode.insertBefore(promoAlert, addToCartButton.nextSibling);
+    }
+
+    // Add event listener when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        const addToCartButton = document.querySelector('#product-addtocart-button');
+        if (addToCartButton) {
+            addToCartButton.addEventListener('click', function(e) {
+                addToCartClickCount++;
+                
+                if (checkPromoConditions()) {
+                    e.preventDefault(); // Prevent form submission
+                    insertPromoAlert();
+                }
+            });
+        }
+    });
+    </script>
+    <!-- END: Promo Detection Script -->
 </head>
 <body>
     <main>
