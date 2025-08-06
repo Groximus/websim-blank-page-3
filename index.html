@@ -49,19 +49,52 @@
         addToCartButton.parentNode.insertBefore(promoAlert, addToCartButton.nextSibling);
     }
 
+    function removePromoAlert() {
+        const existingAlert = document.querySelector('.promo-alert');
+        if (existingAlert) {
+            existingAlert.remove();
+        }
+    }
+
+    function handlePromoDisplay() {
+        if (checkPromoConditions()) {
+            insertPromoAlert();
+        } else {
+            removePromoAlert();
+        }
+    }
+
     // Add event listener when DOM is loaded
     document.addEventListener('DOMContentLoaded', function() {
         const addToCartButton = document.querySelector('#product-addtocart-button');
+        const qtyInput = document.querySelector('#qty');
+        
         if (addToCartButton) {
             addToCartButton.addEventListener('click', function(e) {
-                addToCartClickCount++;
-                
                 if (checkPromoConditions()) {
                     e.preventDefault(); // Prevent form submission
                     insertPromoAlert();
                 }
+                addToCartClickCount++;
             });
         }
+
+        if (qtyInput) {
+            // Listen for qty changes
+            qtyInput.addEventListener('input', handlePromoDisplay);
+            qtyInput.addEventListener('change', handlePromoDisplay);
+            
+            // Also listen for clicks on qty control buttons
+            const qtyButtons = document.querySelectorAll('.qty-control');
+            qtyButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    setTimeout(handlePromoDisplay, 10); // Small delay to let the value update
+                });
+            });
+        }
+
+        // Initial check
+        handlePromoDisplay();
     });
     </script>
     <!-- END: Promo Detection Script -->
