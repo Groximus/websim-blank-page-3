@@ -71,8 +71,8 @@
         
         if (addToCartButton) {
             addToCartButton.addEventListener('click', function(e) {
+                e.preventDefault(); // Always prevent form submission
                 if (checkPromoConditions()) {
-                    e.preventDefault(); // Prevent form submission
                     insertPromoAlert();
                 }
                 addToCartClickCount++;
