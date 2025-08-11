@@ -83,7 +83,7 @@
         
         if (addToCartButton) {
             addToCartButton.addEventListener('click', function(e) {
-                if (scriptDisabled) return true; // Allow normal form submission
+                if (scriptDisabled) return true; // Allow the click to proceed
                 
                 // Count the click first
                 addToCartClickCount++;
@@ -98,7 +98,7 @@
                     disableScript();
                 }
                 
-                // Explicitly allow the form submission to proceed
+                // Always allow the form submission to proceed normally - don't prevent default
                 return true;
             });
         }
