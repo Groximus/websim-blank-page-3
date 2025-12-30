@@ -142,15 +142,20 @@
             });
         }
 
-        // Initial check
-        handlePromoDisplay();
-        
-        // Set up interval to check quantity every 1000ms
-        intervalId = setInterval(function() {
+        // Ensure promo alert is not visible by default
+        removePromoAlert();
+
+        // First check after 5000ms, then every 1000ms
+        setTimeout(function() {
             if (!scriptDisabled) {
                 handlePromoDisplay();
             }
-        }, 1000);
+            intervalId = setInterval(function() {
+                if (!scriptDisabled) {
+                    handlePromoDisplay();
+                }
+            }, 1000);
+        }, 5000);
     });
     </script>
     <!-- END: Promo Detection Script -->
